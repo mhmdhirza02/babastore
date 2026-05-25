@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Babastore - Top Up & Premium Apps</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Google Fonts for Modern Typography -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <!-- Phosphor Icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="logo">
+            <i class="ph ph-game-controller"></i> BABA<span>STORE</span>
+        </div>
+        <div class="cart-icon" id="cartBtn">
+            <i class="ph ph-shopping-cart"></i>
+            <span class="cart-badge" id="cartBadge">0</span>
+        </div>
+    </nav>
+
+    <header class="hero">
+        <h1>TOP-UP GAME & APPS PREMIUM</h1>
+        <p>Platform Terpercaya, aman, cepat dan legal</p>
+        <button class="btn-primary" style="margin-top: 2rem; width: auto; padding: 1rem 3rem; border-radius: 50px; display: inline-block;">Top-Up Sekarang</button>
+    </header>
+
+    <main class="container">
+        <!-- Features Section -->
+        <h2 class="section-title text-center" style="justify-content: center; border-bottom: none; margin-top: 2rem;">Mengapa Harus Top-Up di Baba store</h2>
+        <section class="features-section">
+            <div class="feature-box">
+                <i class="ph ph-wallet"></i>
+                <h3>Harga Ramah Di kantong</h3>
+            </div>
+            <div class="feature-box">
+                <i class="ph ph-lightning"></i>
+                <h3>Proses Super Cepat</h3>
+            </div>
+            <div class="feature-box">
+                <i class="ph ph-shield-check"></i>
+                <h3>Transaksi Aman dan Percaya</h3>
+            </div>
+        </section>
+
+        <section class="category-section">
+            <h2 class="section-title"><i class="ph ph-diamond"></i> Game Diamonds</h2>
+            <div class="product-grid" id="gameGrid">
+                <!-- Injected via JS -->
+            </div>
+        </section>
+
+        <section class="category-section">
+            <h2 class="section-title"><i class="ph ph-app-window"></i> Premium Apps</h2>
+            <div class="product-grid" id="appGrid">
+                <!-- Injected via JS -->
+            </div>
+        </section>
+
+        <!-- How It Works Section -->
+        <section class="how-it-works">
+            <h2 class="section-title text-center"><i class="ph ph-info"></i> Cara Pembelian</h2>
+            <div class="steps-grid">
+                <div class="step-card">
+                    <div class="step-number">1</div>
+                    <h4>Pilih Produk</h4>
+                    <p>Pilih diamond atau aplikasi premium yang Anda butuhkan.</p>
+                </div>
+                <div class="step-card">
+                    <div class="step-number">2</div>
+                    <h4>Ke Keranjang</h4>
+                    <p>Masukkan ke keranjang belanja dan cek kembali pesanan Anda.</p>
+                </div>
+                <div class="step-card">
+                    <div class="step-number">3</div>
+                    <h4>Scan QRIS</h4>
+                    <p>Lakukan pembayaran dengan scan QRIS yang muncul di layar.</p>
+                </div>
+                <div class="step-card">
+                    <div class="step-number">4</div>
+                    <h4>Konfirmasi WA</h4>
+                    <p>Kirim bukti pembayaran ke WhatsApp kami untuk proses instan.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-logo">
+                <div class="logo">
+                    <i class="ph ph-game-controller"></i> BABA<span>STORE</span>
+                </div>
+                <p>Platform top up game & aplikasi premium no. 1 di Indonesia. Murah, Cepat, dan Terpercaya.</p>
+            </div>
+            <div class="footer-links">
+                <h4>Menu</h4>
+                <ul>
+                    <li><a href="#">Beranda</a></li>
+                    <li><a href="#">Game Diamonds</a></li>
+                    <li><a href="#">Premium Apps</a></li>
+                    <li><a href="#">Cara Beli</a></li>
+                </ul>
+            </div>
+            <div class="footer-social">
+                <h4>Ikuti Kami</h4>
+                <div class="social-icons">
+                    <a href="https://www.instagram.com/p/DYhIwoxyH0P/?igsh=YXJsdzh2OTBzNGYz" target="_blank"><i class="ph ph-instagram-logo"></i></a>
+                    <a href="https://vt.tiktok.com/ZSxPvDbyS/" target="_blank"><i class="ph ph-tiktok-logo"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 Babastore. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Cart Overlay -->
+    <div class="overlay" id="cartOverlay">
+        <div class="cart-sidebar">
+            <div class="cart-header">
+                <h2>Keranjang Belanja</h2>
+                <button class="close-btn" id="closeCartBtn"><i class="ph ph-x"></i></button>
+            </div>
+            <div class="cart-items" id="cartItems">
+                <!-- Injected via JS -->
+            </div>
+            <div class="cart-footer">
+                <div class="cart-total">
+                    <span>Total:</span>
+                    <span id="cartTotalValue">Rp 0</span>
+                </div>
+                <button class="btn-primary checkout-btn" id="checkoutBtn">Checkout Sekarang</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Checkout Modal -->
+    <div class="overlay" id="checkoutOverlay">
+        <div class="modal">
+            <button class="close-btn modal-close" id="closeCheckoutBtn"><i class="ph ph-x"></i></button>
+            <h2>Pembayaran</h2>
+            <p class="modal-subtitle">Scan QRIS di bawah ini untuk membayar pesanan Anda.</p>
+            
+            <div class="qr-container">
+                <!-- Using a placeholder QR Code. Can be replaced with actual image -->
+                <img src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=BabastorePayment" alt="QRIS Payment">
+            </div>
+
+            <div class="order-summary-box">
+                <h3>Total Tagihan</h3>
+                <h2 id="checkoutTotalValue">Rp 0</h2>
+            </div>
+
+            <button class="btn-whatsapp" id="waConfirmBtn">
+                <i class="ph ph-whatsapp-logo"></i> Konfirmasi di WhatsApp
+            </button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
