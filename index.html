@@ -160,6 +160,41 @@
             </button>
         </div>
     </div>
+    <!-- Game Selection Modal -->
+    <div class="overlay" id="gameSelectOverlay">
+        <div class="modal">
+            <button class="close-btn modal-close" id="closeGameSelectBtn"><i class="ph ph-x"></i></button>
+            <div class="modal-header-icon">
+                <i class="ph ph-game-controller"></i>
+            </div>
+            <h2>Pilih Game</h2>
+            <p class="modal-subtitle">Pilih destinasi top-up Anda</p>
+            
+            <div class="game-options-grid">
+                <button class="game-select-card" data-game="Free Fire">
+                    <div class="game-card-icon" style="color: #ff9900; background: rgba(255, 153, 0, 0.1);">
+                        <i class="ph ph-crosshair"></i>
+                    </div>
+                    <span class="game-card-name">Free Fire</span>
+                    <i class="ph ph-caret-right text-muted"></i>
+                </button>
+                <button class="game-select-card" data-game="Mobile Legends">
+                    <div class="game-card-icon" style="color: #00c3ff; background: rgba(0, 195, 255, 0.1);">
+                        <i class="ph ph-sword"></i>
+                    </div>
+                    <span class="game-card-name">Mobile Legends</span>
+                    <i class="ph ph-caret-right text-muted"></i>
+                </button>
+                <button class="game-select-card" data-game="PUBG Mobile">
+                    <div class="game-card-icon" style="color: #ffcc00; background: rgba(255, 204, 0, 0.1);">
+                        <i class="ph ph-parachute"></i>
+                    </div>
+                    <span class="game-card-name">PUBG Mobile</span>
+                    <i class="ph ph-caret-right text-muted"></i>
+                </button>
+            </div>
+        </div>
+    </div>
 
     <script src="script.js"></script>
 </body>

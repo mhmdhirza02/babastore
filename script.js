@@ -58,15 +58,36 @@ const renderProducts = () => {
     });
 };
 
+let pendingProductId = null;
+
 // Cart Functions
 const addToCart = (id) => {
     const product = products.find(p => p.id === id);
-    const existingItem = cart.find(item => item.id === id);
+    
+    if (product.category === 'game') {
+        pendingProductId = id;
+        document.getElementById('gameSelectOverlay').classList.add('active');
+        return;
+    }
+    
+    processAddToCart(product);
+};
+
+const processAddToCart = (product, gameName = null) => {
+    let finalId = product.id;
+    let finalTitle = product.title;
+    
+    if (gameName) {
+        finalId = `${product.id}-${gameName.replace(/\s+/g, '-').toLowerCase()}`;
+        finalTitle = `${gameName} - ${product.title}`;
+    }
+
+    const existingItem = cart.find(item => item.id === finalId);
     
     if (existingItem) {
         existingItem.qty += 1;
     } else {
-        cart.push({ ...product, qty: 1 });
+        cart.push({ ...product, id: finalId, title: finalTitle, qty: 1 });
     }
     
     updateCartUI();
@@ -137,6 +158,24 @@ const updateCartUI = () => {
 // UI Overlay Controls
 const cartOverlay = document.getElementById('cartOverlay');
 const checkoutOverlay = document.getElementById('checkoutOverlay');
+const gameSelectOverlay = document.getElementById('gameSelectOverlay');
+
+document.getElementById('closeGameSelectBtn').addEventListener('click', () => {
+    gameSelectOverlay.classList.remove('active');
+    pendingProductId = null;
+});
+
+document.querySelectorAll('.game-select-card').forEach(btn => {
+    btn.addEventListener('click', (e) => {
+        const gameName = e.currentTarget.dataset.game;
+        if (pendingProductId) {
+            const product = products.find(p => p.id === pendingProductId);
+            processAddToCart(product, gameName);
+            gameSelectOverlay.classList.remove('active');
+            pendingProductId = null;
+        }
+    });
+});
 
 document.getElementById('cartBtn').addEventListener('click', () => {
     cartOverlay.classList.add('active');
